@@ -10,41 +10,41 @@ import java.util.List;
 @Service
 public class EmployeeService {
 
-private final EmployeeRepository repository;
+    private final EmployeeRepository repository;
 
-public EmployeeService(EmployeeRepository repository) {
-this.repository = repository;
-}
+    public EmployeeService(EmployeeRepository repository) {
+        this.repository = repository;
+    }
 
-public List<Employee> findAll() {
-return repository.findAll();
-}
+    public List<Employee> findAll() {
+        return repository.findAll();
+    }
 
-public List<Employee> search(String keyword) {
-if (keyword == null || keyword.isBlank()) {
-return repository.findAll();
-}
-return repository.findByFullNameContainingIgnoreCase(keyword.trim());
-}
+    public List<Employee> search(String keyword) {
+        if (keyword == null || keyword.isBlank()) {
+            return repository.findAll();
+        }
+        return repository.findByFullNameContainingIgnoreCase(keyword.trim());
+    }
 
-public Employee findById(Long id) {
-return repository.findById(id)
-.orElseThrow(() -> new ResponseStatusException(
-HttpStatus.NOT_FOUND, "Employee not found"));
-}
+    public Employee findById(Long id) {
+        return repository.findById(id)
+            .orElseThrow(() -> new ResponseStatusException(
+                HttpStatus.NOT_FOUND, "Employee not found"));
+    }
 
-public boolean emailExists(String email, Long id) {
-if (id == null) {
-return repository.existsByEmailIgnoreCase(email);
-}
-return repository.existsByEmailIgnoreCaseAndIdNot(email, id);
-}
+    public boolean emailExists(String email, Long id) {
+        if (id == null) {
+            return repository.existsByEmailIgnoreCase(email);
+        }
+        return repository.existsByEmailIgnoreCaseAndIdNot(email, id);
+    }
 
-public Employee save(Employee employee) {
-return repository.save(employee);
-}
+    public Employee save(Employee employee) {
+        return repository.save(employee);
+    }
 
-public void delete(Long id) {
-repository.delete(findById(id));
-}
+    public void delete(Long id) {
+        repository.delete(findById(id));
+    }
 }
