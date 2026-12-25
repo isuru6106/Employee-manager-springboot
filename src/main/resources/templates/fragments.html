@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<div th:fragment="fields">
+
+    <label>Full Name</label>
+    <input type="text" th:field="*{fullName}" placeholder="e.g. Nimal Perera">
+    <div class="error" th:errors="*{fullName}"></div>
+
+    <label>Email</label>
+    <input type="email" th:field="*{email}" placeholder="nimal@example.com">
+    <div class="error" th:errors="*{email}"></div>
+
+    <label>Phone (10 digits)</label>
+    <input type="text" th:field="*{phone}" placeholder="0770000001">
+    <div class="error" th:errors="*{phone}"></div>
+
+    <label>Department</label>
+    <select th:field="*{department}">
+        <option value="">-- Select Department --</option>
+        <option value="IT">IT</option>
+        <option value="HR">HR</option>
+        <option value="Finance">Finance</option>
+        <option value="Marketing">Marketing</option>
+        <option value="Operations">Operations</option>
+    </select>
+    <div class="error" th:errors="*{department}"></div>
+
+    <label>Salary (LKR)</label>
+    <input type="number" step="0.01" th:field="*{salary}" placeholder="75000">
+    <div class="error" th:errors="*{salary}"></div>
+
+</div>
+
+</body>
+</html>
