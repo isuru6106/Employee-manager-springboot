@@ -26,8 +26,8 @@ public class Employee {
     @Column(unique = true, nullable = false)
     private String email;
 
-    @NotBlank(message = "Phone number is required")
-    @Pattern(regexp = "\\d{10}", message = "Phone must be exactly 10 digits")
+    @NotBlank(message = "Phone is required")
+    @Pattern(regexp = "\\d{10}", message = "Phone must contain 10 digits")
     private String phone;
 
     @NotBlank(message = "Department is required")
